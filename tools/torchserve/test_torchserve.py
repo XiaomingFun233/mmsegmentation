@@ -27,7 +27,7 @@ def parse_args():
         default=None,
         help='save server output in result-image')
     parser.add_argument(
-        '--device', default='cuda:0', help='Device used for inference')
+        '--device', default='musa:0', help='Device used for inference')
 
     args = parser.parse_args()
     return args

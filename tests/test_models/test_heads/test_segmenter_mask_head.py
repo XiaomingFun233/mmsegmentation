@@ -18,7 +18,7 @@ def test_segmenter_mask_transformer_head():
     head.init_weights()
 
     inputs = [torch.randn(1, 2, 32, 32)]
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert outputs.shape == (1, head.num_classes, 32, 32)

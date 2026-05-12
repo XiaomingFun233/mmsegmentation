@@ -11,7 +11,7 @@ def test_ocr_head():
     ocr_head = OCRHead(
         in_channels=8, channels=4, num_classes=19, ocr_channels=8)
     fcn_head = FCNHead(in_channels=8, channels=4, num_classes=19)
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(ocr_head, inputs)
         head, inputs = to_cuda(fcn_head, inputs)
     prev_output = fcn_head(inputs)

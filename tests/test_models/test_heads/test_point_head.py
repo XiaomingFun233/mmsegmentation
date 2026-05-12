@@ -13,7 +13,7 @@ def test_point_head():
         in_channels=[32], in_index=[0], channels=16, num_classes=19)
     assert len(point_head.fcs) == 3
     fcn_head = FCNHead(in_channels=32, channels=16, num_classes=19)
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(point_head, inputs)
         head, inputs = to_cuda(fcn_head, inputs)
     prev_output = fcn_head(inputs)
@@ -42,7 +42,7 @@ def test_point_head():
             dict(type='CrossEntropyLoss', loss_name='loss_1'),
             dict(type='CrossEntropyLoss', loss_name='loss_2')
         ])
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(point_head_multiple_losses, inputs)
         head, inputs = to_cuda(fcn_head_multiple_losses, inputs)
     prev_output = fcn_head_multiple_losses(inputs)
@@ -54,8 +54,8 @@ def test_point_head():
 
     fake_label = torch.ones([1, 180, 180], dtype=torch.long)
 
-    if torch.cuda.is_available():
-        fake_label = fake_label.cuda()
+    if torch.musa.is_available():
+        fake_label = fake_label.musa()
     loss = point_head_multiple_losses.losses(output, fake_label)
     assert 'pointloss_1' in loss
     assert 'pointloss_2' in loss

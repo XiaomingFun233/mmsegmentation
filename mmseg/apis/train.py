@@ -18,7 +18,7 @@ from mmseg.utils import (build_ddp, build_dp, find_latest_checkpoint,
                          get_root_logger)
 
 
-def init_random_seed(seed=None, device='cuda'):
+def init_random_seed(seed=None, device='musa'):
     """Initialize random seed.
 
     If the seed is not set, the seed will be automatically randomized,
@@ -26,7 +26,7 @@ def init_random_seed(seed=None, device='cuda'):
     Args:
         seed (int, Optional): The seed. Default to None.
         device (str): The device where the seed will be put on.
-            Default to 'cuda'.
+            Default to 'musa'.
     Returns:
         int: Seed to be used.
     """
@@ -55,17 +55,17 @@ def set_random_seed(seed, deterministic=False):
     Args:
         seed (int): Seed to be used.
         deterministic (bool): Whether to set the deterministic option for
-            CUDNN backend, i.e., set `torch.backends.cudnn.deterministic`
-            to True and `torch.backends.cudnn.benchmark` to False.
+            MUDNN backend, i.e., set `torch.backends.mudnn.deterministic`
+            to True and `torch.backends.mudnn.benchmark` to False.
             Default: False.
     """
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    torch.cuda.manual_seed_all(seed)
+    torch.musa.manual_seed_all(seed)
     if deterministic:
-        torch.backends.cudnn.deterministic = True
-        torch.backends.cudnn.benchmark = False
+        torch.backends.mudnn.deterministic = True
+        torch.backends.mudnn.benchmark = False
 
 
 def train_segmentor(model,
@@ -112,7 +112,7 @@ def train_segmentor(model,
             broadcast_buffers=False,
             find_unused_parameters=find_unused_parameters)
     else:
-        if not torch.cuda.is_available():
+        if not torch.musa.is_available():
             assert digit_version(mmcv.__version__) >= digit_version('1.4.4'), \
                 'Please use MMCV >= 1.4.4 for CPU training!'
         model = build_dp(model, cfg.device, device_ids=cfg.gpu_ids)

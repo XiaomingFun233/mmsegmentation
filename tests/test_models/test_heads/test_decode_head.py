@@ -66,7 +66,7 @@ def test_decode_head():
     # test no input_transform
     inputs = [torch.randn(1, 32, 45, 45)]
     head = BaseDecodeHead(32, 16, num_classes=19)
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     assert head.in_channels == 32
     assert head.input_transform is None
@@ -80,7 +80,7 @@ def test_decode_head():
                           num_classes=19,
                           in_index=[0, 1],
                           input_transform='resize_concat')
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     assert head.in_channels == 48
     assert head.input_transform == 'resize_concat'
@@ -100,7 +100,7 @@ def test_decode_head():
         num_classes=19,
         loss_decode=dict(
             type='CrossEntropyLoss', use_sigmoid=False, loss_weight=1.0))
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
         head, target = to_cuda(head, target)
     loss = head.losses(seg_logit=inputs, seg_label=target)
@@ -117,7 +117,7 @@ def test_decode_head():
             dict(type='CrossEntropyLoss', loss_name='loss_1'),
             dict(type='CrossEntropyLoss', loss_name='loss_2')
         ])
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
         head, target = to_cuda(head, target)
     loss = head.losses(seg_logit=inputs, seg_label=target)
@@ -140,7 +140,7 @@ def test_decode_head():
         loss_decode=(dict(type='CrossEntropyLoss', loss_name='loss_1'),
                      dict(type='CrossEntropyLoss', loss_name='loss_2'),
                      dict(type='CrossEntropyLoss', loss_name='loss_3')))
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
         head, target = to_cuda(head, target)
     loss = head.losses(seg_logit=inputs, seg_label=target)
@@ -158,7 +158,7 @@ def test_decode_head():
         loss_decode=(dict(type='CrossEntropyLoss', loss_name='loss_ce'),
                      dict(type='CrossEntropyLoss', loss_name='loss_ce'),
                      dict(type='CrossEntropyLoss', loss_name='loss_ce')))
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
         head, target = to_cuda(head, target)
     loss_3 = head.losses(seg_logit=inputs, seg_label=target)
@@ -168,7 +168,7 @@ def test_decode_head():
         16,
         num_classes=19,
         loss_decode=(dict(type='CrossEntropyLoss', loss_name='loss_ce')))
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
         head, target = to_cuda(head, target)
     loss = head.losses(seg_logit=inputs, seg_label=target)

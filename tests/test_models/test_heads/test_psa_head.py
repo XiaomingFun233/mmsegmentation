@@ -35,7 +35,7 @@ def test_psa_head():
     inputs = [torch.randn(1, 4, 13, 13)]
     head = PSAHead(
         in_channels=4, channels=2, num_classes=19, mask_size=(13, 13))
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert outputs.shape == (1, head.num_classes, 13, 13)
@@ -48,7 +48,7 @@ def test_psa_head():
         num_classes=19,
         mask_size=(13, 13),
         shrink_factor=1)
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert outputs.shape == (1, head.num_classes, 13, 13)
@@ -61,7 +61,7 @@ def test_psa_head():
         num_classes=19,
         mask_size=(13, 13),
         psa_softmax=True)
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert outputs.shape == (1, head.num_classes, 13, 13)
@@ -74,7 +74,7 @@ def test_psa_head():
         num_classes=19,
         mask_size=(13, 13),
         psa_type='collect')
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert outputs.shape == (1, head.num_classes, 13, 13)
@@ -88,7 +88,7 @@ def test_psa_head():
         mask_size=(13, 13),
         shrink_factor=1,
         psa_type='collect')
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert outputs.shape == (1, head.num_classes, 13, 13)
@@ -103,7 +103,7 @@ def test_psa_head():
         psa_type='collect',
         shrink_factor=1,
         compact=True)
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert outputs.shape == (1, head.num_classes, 13, 13)
@@ -116,7 +116,7 @@ def test_psa_head():
         num_classes=19,
         mask_size=(13, 13),
         psa_type='distribute')
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert outputs.shape == (1, head.num_classes, 13, 13)

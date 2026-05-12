@@ -14,7 +14,7 @@ def test_ann_head():
         num_classes=19,
         in_index=[-2, -1],
         project_channels=8)
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert outputs.shape == (1, head.num_classes, 21, 21)

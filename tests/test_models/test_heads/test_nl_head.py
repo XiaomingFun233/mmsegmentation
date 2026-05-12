@@ -10,7 +10,7 @@ def test_nl_head():
     assert len(head.convs) == 2
     assert hasattr(head, 'nl_block')
     inputs = [torch.randn(1, 8, 23, 23)]
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert outputs.shape == (1, head.num_classes, 23, 23)

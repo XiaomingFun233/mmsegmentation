@@ -43,14 +43,14 @@ def test_setr_up_head(capsys):
 
     # Input square NCHW format feature information
     x = [torch.randn(1, 4, h, w)]
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, x = to_cuda(head, x)
     out = head(x)
     assert out.shape == (1, head.num_classes, h * 4, w * 4)
 
     # Input non-square NCHW format feature information
     x = [torch.randn(1, 4, h, w * 2)]
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, x = to_cuda(head, x)
     out = head(x)
     assert out.shape == (1, head.num_classes, h * 4, w * 8)

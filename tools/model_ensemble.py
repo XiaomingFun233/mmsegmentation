@@ -33,7 +33,7 @@ def main(args):
         cfg.data.test.pipeline[1].img_ratios = [1.0]
         cfg.data.test.pipeline[1].flip = False
 
-    torch.backends.cudnn.benchmark = True
+    torch.backends.mudnn.benchmark = True
 
     # build the dataloader
     dataset = build_dataset(cfg.data.test)
@@ -54,7 +54,7 @@ def main(args):
         if cfg.get('fp16', None):
             wrap_fp16_model(model)
         load_checkpoint(model, ckpt, map_location='cpu')
-        torch.cuda.empty_cache()
+        torch.musa.empty_cache()
         tmpdir = args.out
         mmcv.mkdir_or_exist(tmpdir)
         model = MMDataParallel(model, device_ids=[gpu_ids[idx % len(gpu_ids)]])

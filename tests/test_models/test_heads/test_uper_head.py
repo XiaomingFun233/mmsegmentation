@@ -29,7 +29,7 @@ def test_uper_head():
     inputs = [torch.randn(1, 4, 45, 45), torch.randn(1, 2, 21, 21)]
     head = UPerHead(
         in_channels=[4, 2], channels=2, num_classes=19, in_index=[-2, -1])
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert outputs.shape == (1, head.num_classes, 45, 45)

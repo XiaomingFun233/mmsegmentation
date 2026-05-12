@@ -98,6 +98,24 @@ Find more new features in [1.x branch](https://github.com/open-mmlab/mmsegmentat
 
 Please refer to [get_started.md](docs/en/get_started.md#installation) for installation and [dataset_prepare.md](docs/en/dataset_prepare.md#prepare-datasets) for dataset preparation.
 
+### Install this MUSA version without installing dependencies
+
+Use this branch when the target image already has the required runtime stack
+installed, including `torch`, `torch_musa`, MUSA-enabled `mmcv-full`, and the
+matching MUSA-adapted `mmdet`. Install only this source tree without installing
+or upgrading any third-party dependencies:
+
+```bash
+cd /home/repositories/mmsegmentation-v0.29.1
+python -m pip install -e . --no-deps --no-build-isolation
+```
+
+Verify the installation:
+
+```bash
+python -c "import mmseg; print(mmseg.__version__); from mmseg.apis import init_segmentor"
+```
+
 ## Get Started
 
 Please see [train.md](docs/en/train.md) and [inference.md](docs/en/inference.md) for the basic usage of MMSegmentation.

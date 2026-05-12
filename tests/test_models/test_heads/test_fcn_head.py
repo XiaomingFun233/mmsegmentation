@@ -34,7 +34,7 @@ def test_fcn_head():
     inputs = [torch.randn(1, 8, 23, 23)]
     head = FCNHead(
         in_channels=8, channels=4, num_classes=19, concat_input=False)
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     assert len(head.convs) == 2
     assert not head.concat_input and not hasattr(head, 'conv_cat')
@@ -45,7 +45,7 @@ def test_fcn_head():
     inputs = [torch.randn(1, 8, 23, 23)]
     head = FCNHead(
         in_channels=8, channels=4, num_classes=19, concat_input=True)
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     assert len(head.convs) == 2
     assert head.concat_input
@@ -56,7 +56,7 @@ def test_fcn_head():
     # test kernel_size=3
     inputs = [torch.randn(1, 8, 23, 23)]
     head = FCNHead(in_channels=8, channels=4, num_classes=19)
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     for i in range(len(head.convs)):
         assert head.convs[i].kernel_size == (3, 3)
@@ -67,7 +67,7 @@ def test_fcn_head():
     # test kernel_size=1
     inputs = [torch.randn(1, 8, 23, 23)]
     head = FCNHead(in_channels=8, channels=4, num_classes=19, kernel_size=1)
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     for i in range(len(head.convs)):
         assert head.convs[i].kernel_size == (1, 1)
@@ -78,7 +78,7 @@ def test_fcn_head():
     # test num_conv
     inputs = [torch.randn(1, 8, 23, 23)]
     head = FCNHead(in_channels=8, channels=4, num_classes=19, num_convs=1)
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     assert len(head.convs) == 1
     outputs = head(inputs)
@@ -92,7 +92,7 @@ def test_fcn_head():
         num_classes=19,
         num_convs=0,
         concat_input=False)
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     assert isinstance(head.convs, torch.nn.Identity)
     outputs = head(inputs)

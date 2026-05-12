@@ -32,7 +32,7 @@ def test_dm_head():
         num_classes=19,
         filter_sizes=(1, 3, 5),
         fusion=True)
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     assert head.fusion is True
     assert head.dcm_modules[0].filter_size == 1
@@ -49,7 +49,7 @@ def test_dm_head():
         num_classes=19,
         filter_sizes=(1, 3, 5),
         fusion=False)
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     assert head.fusion is False
     assert head.dcm_modules[0].filter_size == 1

@@ -35,8 +35,8 @@ def test_build_dp():
     mmdp = build_dp(model, 'cpu')
     assert isinstance(mmdp, MMDataParallel)
 
-    if torch.cuda.is_available():
-        mmdp = build_dp(model, 'cuda')
+    if torch.musa.is_available():
+        mmdp = build_dp(model, 'musa')
         assert isinstance(mmdp, MMDataParallel)
 
     if digit_version(mmcv.__version__) >= digit_version('1.5.0'):
@@ -54,9 +54,9 @@ def test_build_ddp():
     model = Model()
     assert not is_module_wrapper(model)
 
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         mmddp = build_ddp(
-            model, 'cuda', device_ids=[0], process_group=MagicMock())
+            model, 'musa', device_ids=[0], process_group=MagicMock())
         assert isinstance(mmddp, MMDistributedDataParallel)
 
     if digit_version(mmcv.__version__) >= digit_version('1.5.0'):

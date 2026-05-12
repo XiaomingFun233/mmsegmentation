@@ -167,7 +167,7 @@ def onnx2tensorrt(onnx_file: str,
         # Get results from TensorRT
         trt_model = TRTWraper(trt_file, ['input'], ['output'])
         with torch.no_grad():
-            trt_outputs = trt_model({'input': img_list[0].contiguous().cuda()})
+            trt_outputs = trt_model({'input': img_list[0].contiguous().musa()})
         trt_output = trt_outputs['output'][0].cpu().detach().numpy()
 
         if show:

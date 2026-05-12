@@ -14,7 +14,7 @@ def test_isa_head():
         num_classes=19,
         isa_channels=4,
         down_factor=(8, 8))
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         isa_head, inputs = to_cuda(isa_head, inputs)
     output = isa_head(inputs)
     assert output.shape == (1, isa_head.num_classes, 23, 23)

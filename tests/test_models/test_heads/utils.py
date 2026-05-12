@@ -15,8 +15,8 @@ def _conv_has_norm(module, sync_bn):
 
 
 def to_cuda(module, data):
-    module = module.cuda()
+    module = module.musa()
     if isinstance(data, list):
         for i in range(len(data)):
-            data[i] = data[i].cuda()
+            data[i] = data[i].musa()
     return module, data

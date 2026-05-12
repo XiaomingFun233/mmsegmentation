@@ -78,7 +78,7 @@ def test_knet_head():
         torch.randn(1, 128, 27, 16)
     ]
 
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert outputs[-1].shape == (1, head.num_classes, 27, 16)
@@ -130,7 +130,7 @@ def test_knet_head():
         torch.randn(1, 128, 27, 16)
     ]
 
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert outputs[-1].shape == (1, head.num_classes, 27, 16)
@@ -180,7 +180,7 @@ def test_knet_head():
         torch.randn(1, 128, 27, 16)
     ]
 
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert outputs[-1].shape == (1, head.num_classes, 26, 16)

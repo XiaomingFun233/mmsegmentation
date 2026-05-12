@@ -18,7 +18,7 @@ def test_stdc_head():
                 type='CrossEntropyLoss', loss_name='loss_ce', loss_weight=1.0),
             dict(type='DiceLoss', loss_name='loss_dice', loss_weight=1.0)
         ])
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert isinstance(outputs, torch.Tensor) and len(outputs) == 1

@@ -32,7 +32,7 @@ def test_apc_head():
         num_classes=19,
         pool_scales=(1, 2, 3),
         fusion=True)
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     assert head.fusion is True
     assert head.acm_modules[0].pool_scale == 1
@@ -49,7 +49,7 @@ def test_apc_head():
         num_classes=19,
         pool_scales=(1, 2, 3),
         fusion=False)
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     assert head.fusion is False
     assert head.acm_modules[0].pool_scale == 1

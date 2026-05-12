@@ -27,7 +27,7 @@ def test_aspp_head():
     inputs = [torch.randn(1, 8, 45, 45)]
     head = ASPPHead(
         in_channels=8, channels=4, num_classes=19, dilations=(1, 12, 24))
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     assert head.aspp_modules[0].conv.dilation == (1, 1)
     assert head.aspp_modules[1].conv.dilation == (12, 12)
@@ -47,7 +47,7 @@ def test_dw_aspp_head():
         channels=4,
         num_classes=19,
         dilations=(1, 12, 24))
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     assert head.c1_bottleneck is None
     assert head.aspp_modules[0].conv.dilation == (1, 1)
@@ -65,7 +65,7 @@ def test_dw_aspp_head():
         channels=8,
         num_classes=19,
         dilations=(1, 12, 24))
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     assert head.c1_bottleneck.in_channels == 4
     assert head.c1_bottleneck.out_channels == 2

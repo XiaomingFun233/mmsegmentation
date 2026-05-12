@@ -27,7 +27,7 @@ def test_psp_head():
     inputs = [torch.randn(1, 4, 23, 23)]
     head = PSPHead(
         in_channels=4, channels=2, num_classes=19, pool_scales=(1, 2, 3))
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     assert head.psp_modules[0][0].output_size == 1
     assert head.psp_modules[1][0].output_size == 2

@@ -46,7 +46,7 @@ def main():
 
     repeat_times = args.repeat_times
     # set cudnn_benchmark
-    torch.backends.cudnn.benchmark = False
+    torch.backends.mudnn.benchmark = False
     cfg.model.pretrained = None
     cfg.data.test.test_mode = True
 
@@ -85,13 +85,13 @@ def main():
         # benchmark with 200 image and take the average
         for i, data in enumerate(data_loader):
 
-            torch.cuda.synchronize()
+            torch.musa.synchronize()
             start_time = time.perf_counter()
 
             with torch.no_grad():
                 model(return_loss=False, rescale=True, **data)
 
-            torch.cuda.synchronize()
+            torch.musa.synchronize()
             elapsed = time.perf_counter() - start_time
 
             if i >= num_warmup:

@@ -138,7 +138,7 @@ def main():
 
     # set cudnn_benchmark
     if cfg.get('cudnn_benchmark', False):
-        torch.backends.cudnn.benchmark = True
+        torch.backends.mudnn.benchmark = True
     if args.aug_test:
         # hard code index
         cfg.data.test.pipeline[1].img_ratios = [
@@ -232,7 +232,7 @@ def main():
         model.PALETTE = dataset.PALETTE
 
     # clean gpu memory when starting a new evaluation.
-    torch.cuda.empty_cache()
+    torch.musa.empty_cache()
     eval_kwargs = {} if args.eval_options is None else args.eval_options
 
     # Deprecated
@@ -265,7 +265,7 @@ def main():
             'SyncBN is only supported with DDP. To be compatible with DP, '
             'we convert SyncBN to BN. Please use dist_train.sh which can '
             'avoid this error.')
-        if not torch.cuda.is_available():
+        if not torch.musa.is_available():
             assert digit_version(mmcv.__version__) >= digit_version('1.4.4'), \
                 'Please use MMCV >= 1.4.4 for CPU training!'
         model = revert_sync_batchnorm(model)

@@ -52,7 +52,7 @@ def parse_args():
     parser.add_argument(
         '-s', '--show', action='store_true', help='show results')
     parser.add_argument(
-        '-d', '--device', default='cuda:0', help='Device used for inference')
+        '-d', '--device', default='musa:0', help='Device used for inference')
     return parser.parse_args()
 
 

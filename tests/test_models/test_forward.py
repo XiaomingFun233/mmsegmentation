@@ -111,7 +111,7 @@ def test_ann_forward():
 
 
 def test_ccnet_forward():
-    if not torch.cuda.is_available():
+    if not torch.musa.is_available():
         pytest.skip('CCNet requires CUDA')
     _test_encoder_decoder_forward(
         'ccnet/ccnet_r50-d8_512x1024_40k_cityscapes.py')
@@ -214,10 +214,10 @@ def _test_encoder_decoder_forward(cfg_file):
     gt_semantic_seg = mm_inputs['gt_semantic_seg']
 
     # convert to cuda Tensor if applicable
-    if torch.cuda.is_available():
-        segmentor = segmentor.cuda()
-        imgs = imgs.cuda()
-        gt_semantic_seg = gt_semantic_seg.cuda()
+    if torch.musa.is_available():
+        segmentor = segmentor.musa()
+        imgs = imgs.musa()
+        gt_semantic_seg = gt_semantic_seg.musa()
     else:
         segmentor = revert_sync_batchnorm(segmentor)
 

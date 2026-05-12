@@ -17,7 +17,7 @@ def test_emanet_head():
         assert not param.requires_grad
     assert hasattr(head, 'ema_module')
     inputs = [torch.randn(1, 4, 23, 23)]
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert outputs.shape == (1, head.num_classes, 23, 23)

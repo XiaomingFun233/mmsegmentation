@@ -5,27 +5,27 @@ from mmcv.parallel import MMDataParallel, MMDistributedDataParallel
 
 from mmseg import digit_version
 
-dp_factory = {'cuda': MMDataParallel, 'cpu': MMDataParallel}
+dp_factory = {'musa': MMDataParallel, 'cpu': MMDataParallel}
 
-ddp_factory = {'cuda': MMDistributedDataParallel}
+ddp_factory = {'musa': MMDistributedDataParallel}
 
 
-def build_dp(model, device='cuda', dim=0, *args, **kwargs):
+def build_dp(model, device='musa', dim=0, *args, **kwargs):
     """build DataParallel module by device type.
 
-    if device is cuda, return a MMDataParallel module; if device is mlu,
+    if device is musa, return a MMDataParallel module; if device is mlu,
     return a MLUDataParallel module.
 
     Args:
         model (:class:`nn.Module`): module to be parallelized.
-        device (str): device type, cuda, cpu or mlu. Defaults to cuda.
+        device (str): device type, musa, cpu or mlu. Defaults to musa.
         dim (int): Dimension used to scatter the data. Defaults to 0.
 
     Returns:
         :class:`nn.Module`: parallelized module.
     """
-    if device == 'cuda':
-        model = model.cuda()
+    if device == 'musa':
+        model = model.musa()
     elif device == 'mlu':
         assert digit_version(mmcv.__version__) >= digit_version('1.5.0'), \
                 'Please use MMCV >= 1.5.0 for MLU training!'
@@ -36,15 +36,15 @@ def build_dp(model, device='cuda', dim=0, *args, **kwargs):
     return dp_factory[device](model, dim=dim, *args, **kwargs)
 
 
-def build_ddp(model, device='cuda', *args, **kwargs):
+def build_ddp(model, device='musa', *args, **kwargs):
     """Build DistributedDataParallel module by device type.
 
-    If device is cuda, return a MMDistributedDataParallel module;
+    If device is musa, return a MMDistributedDataParallel module;
     if device is mlu, return a MLUDistributedDataParallel module.
 
     Args:
         model (:class:`nn.Module`): module to be parallelized.
-        device (str): device type, mlu or cuda.
+        device (str): device type, mlu or musa.
 
     Returns:
         :class:`nn.Module`: parallelized module.
@@ -53,9 +53,9 @@ def build_ddp(model, device='cuda', *args, **kwargs):
         .. [1] https://pytorch.org/docs/stable/generated/torch.nn.parallel.
                      DistributedDataParallel.html
     """
-    assert device in ['cuda', 'mlu'], 'Only available for cuda or mlu devices.'
-    if device == 'cuda':
-        model = model.cuda()
+    assert device in ['musa', 'mlu'], 'Only available for musa or mlu devices.'
+    if device == 'musa':
+        model = model.musa()
     elif device == 'mlu':
         assert digit_version(mmcv.__version__) >= digit_version('1.5.0'), \
             'Please use MMCV >= 1.5.0 for MLU training!'
@@ -72,9 +72,9 @@ def is_mlu_available():
 
 
 def get_device():
-    """Returns an available device, cpu, cuda or mlu."""
+    """Returns an available device, cpu, musa or mlu."""
     is_device_available = {
-        'cuda': torch.cuda.is_available(),
+        'musa': torch.musa.is_available(),
         'mlu': is_mlu_available()
     }
     device_list = [k for k, v in is_device_available.items() if v]

@@ -45,7 +45,7 @@ def test_setr_mla_head(capsys):
         torch.randn(1, 8, h, w),
         torch.randn(1, 8, h, w)
     ]
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, x = to_cuda(head, x)
     out = head(x)
     assert out.shape == (1, head.num_classes, h * 4, w * 4)
@@ -57,7 +57,7 @@ def test_setr_mla_head(capsys):
         torch.randn(1, 8, h, w * 2),
         torch.randn(1, 8, h, w * 2)
     ]
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, x = to_cuda(head, x)
     out = head(x)
     assert out.shape == (1, head.num_classes, h * 4, w * 8)

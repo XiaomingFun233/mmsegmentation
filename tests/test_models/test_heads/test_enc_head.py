@@ -9,7 +9,7 @@ def test_enc_head():
     # with se_loss, w.o. lateral
     inputs = [torch.randn(1, 8, 21, 21)]
     head = EncHead(in_channels=[8], channels=4, num_classes=19, in_index=[-1])
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert isinstance(outputs, tuple) and len(outputs) == 2
@@ -24,7 +24,7 @@ def test_enc_head():
         use_se_loss=False,
         num_classes=19,
         in_index=[-1])
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert outputs.shape == (1, head.num_classes, 21, 21)
@@ -37,7 +37,7 @@ def test_enc_head():
         add_lateral=True,
         num_classes=19,
         in_index=[-2, -1])
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         head, inputs = to_cuda(head, inputs)
     outputs = head(inputs)
     assert isinstance(outputs, tuple) and len(outputs) == 2

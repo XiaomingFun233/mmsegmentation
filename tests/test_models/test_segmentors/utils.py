@@ -91,10 +91,10 @@ def _segmentor_forward_train_test(segmentor):
     gt_semantic_seg = mm_inputs['gt_semantic_seg']
 
     # convert to cuda Tensor if applicable
-    if torch.cuda.is_available():
-        segmentor = segmentor.cuda()
-        imgs = imgs.cuda()
-        gt_semantic_seg = gt_semantic_seg.cuda()
+    if torch.musa.is_available():
+        segmentor = segmentor.musa()
+        imgs = imgs.musa()
+        gt_semantic_seg = gt_semantic_seg.musa()
 
     # Test forward train
     losses = segmentor.forward(

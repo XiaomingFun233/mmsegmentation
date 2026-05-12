@@ -26,7 +26,7 @@ def test_ic_neck():
         out_channels=4,
         norm_cfg=dict(type='BN', requires_grad=True),
         align_corners=False)
-    if torch.cuda.is_available():
+    if torch.musa.is_available():
         neck, inputs = to_cuda(neck, inputs)
 
     outputs = neck(inputs)

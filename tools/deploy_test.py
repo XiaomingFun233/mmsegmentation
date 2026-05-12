@@ -127,7 +127,7 @@ class TensorRTSegmentor(BaseSegmentor):
 
     def simple_test(self, img: torch.Tensor, img_meta: Iterable,
                     **kwargs) -> list:
-        with torch.cuda.device(self.device_id), torch.no_grad():
+        with torch.musa.device(self.device_id), torch.no_grad():
             seg_pred = self.model({'input': img})['output']
         seg_pred = seg_pred.detach().cpu().numpy()
         # whole might support dynamic reshape
@@ -266,7 +266,7 @@ def main():
     model.PALETTE = dataset.PALETTE
 
     # clean gpu memory when starting a new evaluation.
-    torch.cuda.empty_cache()
+    torch.musa.empty_cache()
     eval_kwargs = {} if args.eval_options is None else args.eval_options
 
     # Deprecated
